@@ -1,0 +1,143 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Enterprise RAG Dashboard
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background-blur"></div>
+
+<div class="container">
+
+    <div class="dashboard-card">
+
+        <div class="header">
+
+            <div class="logo">
+                🚀
+            </div>
+
+            <div>
+                <h1>
+                    Enterprise RAG Dashboard
+                </h1>
+
+                <p>
+                    Upload files and interact
+                    with your AI knowledge base
+                </p>
+            </div>
+
+        </div>
+
+        <div class="grid-layout">
+
+            <div class="card upload-card">
+
+                <h2>
+                    Upload Documents
+                </h2>
+
+                <div class="upload-box">
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        multiple
+                        accept=".pdf,.txt,.docx,.csv,.pptx">
+
+                    <p>
+                        Upload PDF, DOCX,
+                        TXT, CSV, PPTX
+                    </p>
+
+                </div>
+
+                <button
+                    onclick="uploadFiles()"
+                    class="primary-btn">
+
+                    Upload Files
+
+                </button>
+
+                <div id="uploadStatus">
+                </div>
+
+            </div>
+
+            <div class="card query-card">
+
+                <h2>
+                    Ask AI
+                </h2>
+
+                <textarea
+                    id="query"
+                    placeholder="Ask questions about uploaded files...">
+                </textarea>
+
+                <button
+                    onclick="askQuestion()"
+                    class="success-btn">
+
+                    Analyze Files
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="card response-card">
+
+            <div class="response-header">
+
+                <h2>
+                    AI Response
+                </h2>
+
+                <div id="loader"
+                     class="loader hidden">
+                </div>
+
+            </div>
+
+            <div id="answer"
+                 class="answer-box">
+
+                Waiting for query...
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static',
+filename='script.js') }}">
+</script>
+
+</body>
+</html>
+

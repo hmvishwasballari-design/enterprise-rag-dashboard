@@ -1,0 +1,104 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Enterprise RAG Dashboard
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="glass-card">
+
+        <h1>
+            🚀 Enterprise RAG Dashboard
+        </h1>
+
+        <p class="subtitle">
+            Upload files and ask AI questions
+        </p>
+
+        <div class="upload-section">
+
+            <h2>
+                Upload Files
+            </h2>
+
+            <input
+                type="file"
+                id="fileInput"
+                multiple
+                accept=".pdf,.txt,.docx,.csv,.pptx"
+            >
+
+            <button
+                onclick="uploadFiles()"
+                class="upload-btn">
+
+                Upload Files
+
+            </button>
+
+            <div id="uploadStatus">
+            </div>
+
+        </div>
+
+        <div class="query-section">
+
+            <h2>
+                Ask Question
+            </h2>
+
+            <textarea
+                id="query"
+                placeholder="Ask anything from uploaded files...">
+            </textarea>
+
+            <button
+                onclick="askQuestion()"
+                class="ask-btn">
+
+                Ask AI
+
+            </button>
+
+        </div>
+
+        <div class="answer-box">
+
+            <h2>
+                AI Response
+            </h2>
+
+            <div id="answer">
+
+                Waiting for query...
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static',
+filename='script.js') }}">
+</script>
+
+</body>
+</html>
+       

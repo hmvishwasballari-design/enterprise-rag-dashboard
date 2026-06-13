@@ -1,0 +1,11 @@
+```txt id="9a9y7j"
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+vector_store/
+uploaded_docs/
+*.zip
+```
